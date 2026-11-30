@@ -8,9 +8,13 @@ Reference data for kornia's test suite. kornia's `conftest.py` `data` fixture lo
 The `.safetensors` files are the current format. kornia reads them with `kornia.core.load_safetensors`, with no pickle
 and no extra dependency.
 
-The `.pt` files are the original pickles. They stay because older kornia commits pin them by SHA. Each `.safetensors`
-file holds the same tensors as the `.pt` file with the same stem: same dtype, same shape, and the same bit pattern.
-Its `__metadata__` names the source blob under `converted_from`.
+The `.pt` files were the original pickles. Older kornia commits pin them by commit SHA, so they stay reachable at those
+commits. The only `.pt` file kept on `main` is `loftr_outdoor_and_homography_data.pt`, because kornia 0.8.2's tests
+fetch it from `blob/main`. Each `.safetensors` file holds the same tensors as the `.pt` file with the same stem: same
+dtype, same shape, and the same bit pattern. Its `__metadata__` names the source blob under `converted_from`.
+
+New reference files are `.safetensors` only. Keep each one small: store the expected outputs and reuse the image pairs
+already here instead of adding new images where the test allows it.
 
 What the conversion changed besides the container:
 
